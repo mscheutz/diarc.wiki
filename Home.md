@@ -15,10 +15,7 @@ DIARC Component-Specific Guides
 - [Simspeech](./Simspeech)
 - Vision: [see the vision repository wiki](https://hrilab.tufts.edu:22280/ade/vision/-/wikis/home)
 
-DEMOS
------
-- [Fetch Performance Assessment](./performance-assessment-demo)
- 
+
 ROS
 ---
 - Please see the top level readme for information on using ROS with Diarc
