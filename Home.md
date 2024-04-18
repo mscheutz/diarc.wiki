@@ -2,7 +2,6 @@ Table of Contents
 =================
 TRADE User Guides
 -----------------
-- [Getting Started with TRADE and DIARC](./Getting-started-with-TRADE-and-DIARC): a quick-start guide. Start here.
 - [TRADE overview](TRADE-Overview): A conceptual overview of TRADE and how to go beyond the quick-start.
 - [Writing a New DIARC component](./Writing-a-New-DIARC-Component): how to contribute your own content to the codebase.
 - [Developing DIARC](./Developing-DIARC): how to set up your IDE and advice on day-to-day development of DIARC.
