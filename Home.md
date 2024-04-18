@@ -4,12 +4,7 @@ TRADE User Guides
 -----------------
 - [TRADE overview](TRADE-Overview): A conceptual overview of TRADE and how to go beyond the quick-start.
 - [Writing a New DIARC component](./Writing-a-New-DIARC-Component): how to contribute your own content to the codebase.
-- [Developing DIARC](./Developing-DIARC): how to set up your IDE and advice on day-to-day development of DIARC.
-- [Logging in DIARC](./Logging-(SLF4J-and-logback)): how to configure logging levels.
-
-Tutorials
----------
-- [Tutorial Listing](https://hrilab.tufts.edu:22280/ade/ade/-/wikis/Tutorial-Overview)
+- [Logging in DIARC](./Logging-(SLF4J-and-logback)): how to configure logging levels. TODO
 
 DIARC Component-Specific Guides
 -------------------------------
