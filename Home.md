@@ -9,7 +9,6 @@ TRADE User Guides
 
 Tutorials
 ---------
-- [DIARC Workshop Meeting Notes](./DIARC-Introduction-Workshop:-Meeting-Notes): Notes from the Feb 21 workshop on getting set up.
 - [Tutorial Listing](https://hrilab.tufts.edu:22280/ade/ade/-/wikis/Tutorial-Overview)
 
 DIARC Component-Specific Guides
@@ -27,7 +26,7 @@ DEMOS
  
 ROS
 ---
-- [ROS and DIARC (ROSADE)](./ROSADE): getting started using ROS with DIARC.
+- Please see the top level readme for information on using ROS with Diarc
 - For ROS-Specific information, see the [ROS Wiki](http://wiki.ros.org/) or [ROS Answers](https://answers.ros.org/questions/)
 
 HRILab Robots
@@ -37,7 +36,3 @@ HRILab Robots
 - [Fetch](./Fetch)
 - [Kinova](./Kinova-Gen3-Arm)
 - [PR2](./Brief-HRILab-robot-information): Not actively used/maintained, some info available.
-
-Removed Packages as an attempt to reduce required packages for DIARC
----
-- [Removed Packages](./removed-packages)
