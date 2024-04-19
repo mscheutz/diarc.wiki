@@ -13,9 +13,10 @@ Configs start by extending the DiarcConfiguration abstract class. This class tak
 public class TwoNaoDemo extends DiarcConfiguration {
 ...
 }
-
-As is done in this config, you're free to declare any flags or other members you want. For example, `public boolean mockNao = true;` is used to enable the "mock" version of the Naos used in this demo.
 ```
+
+You're free to declare any flags or other members you want, as is done in this config. For example, `public boolean mockNao = true;` is used to enable the "mock" version of the Naos used in this demo.
+
 
 ## runConfiguration
 Let's look at the runConfiguration() method. This method is where we declare all of the components we want to use in this config. We'll go one-by-one. If you need more information, each DiarcComponent has a -h flag that will list all the flags and a description of what they do.
