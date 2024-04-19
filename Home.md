@@ -8,7 +8,6 @@ TRADE User Guides
 
 DIARC Component-Specific Guides
 -------------------------------
-- [Goal Manager and Action Execution](./Goal-Manager-and-Action-Execution)
 - [Action Script Language (ASL)](./Action-Script-Language-(ASL))
 - [Parser](./Parser)
 - [Pragmatics](./Pragmatics)
