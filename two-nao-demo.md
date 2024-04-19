@@ -1,12 +1,12 @@
-## What is a DIARC Config?
+# What is a DIARC Config?
 A DIARC Config is a collection of connected components. Configs can be used for demos, studies, deployments, or any use case where you want to group together DIARC functionality in one launch file. In order to better understand configs, we'll be taking a look at one specific demo and walking through it.
 
 All configs should be located in the `config` subproject. See the readme for more information on the directory structure. For now, let's look at an existing config located in config/peruserfiles/evan/TwoNaoDemo.java.
 
 
-## Config Breakdown
+# Config Breakdown
 
-### Instantiating 
+## Instantiating 
 Configs start by extending the DiarcConfiguration abstract class. This class takes care of the lifecycle of [DIARC components](./Writing-a-New-DIARC-Component). 
 
 ```
@@ -31,7 +31,7 @@ Flags:
 - speaker: The name of the agent saying these utterances
 - listener: The name of the agent hearing these utterances
 
-You can see that two different Nao components are being created here, meaning the demo will have two speaking agents (humans). They will be associated with their given groups, and cannot access information from components associated with other groups.
+You can see that two different simspeech components are being created here, meaning the demo will have two speaking agents (humans). They will be associated with their given groups, and cannot access information from components associated with other groups.
 
 
 ### Sphinx
