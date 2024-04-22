@@ -6,7 +6,9 @@ All configurations should be located in the `config` subproject. See the readme 
 # Two Nao Demo Overview
 This particular DIARC configuration contains two NAO robots (named Dempster and Shafer), and two humans (named Evan and Ravenna). The two humans are represented by two speech input components, and these are used to drive the language based interaction with the two robots.
 
-To run this configuration simply cd to your DIARC_HOME and run `./gradlew launch -Pmain=edu.tufts.hrilab.config.nao.TwoNaoDemo`
+To run this configuration simply cd to your DIARC_HOME and run:
+
+ `./gradlew launch -Pmain=edu.tufts.hrilab.config.nao.TwoNaoDemo`
 
 # Configuration Breakdown
 
@@ -99,4 +101,4 @@ Flags:
 
 ## Main
 
-Main is the entry point when we call `./gradlew launch [config]`. It first instantiates an instance of the config class, and then calls runConfiguration(), creating all the components that we just outlined. The config should now be running.
+Main is the entry point when we call `./gradlew launch -Pmain=[config]`. It first instantiates an instance of the config class, and then calls runConfiguration(), creating all the components that we just outlined. The config should now be running.
