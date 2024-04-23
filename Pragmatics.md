@@ -16,8 +16,6 @@ GREETING(A,B,X,Z) := greeting(A,B,X)
 
 Any rule in this format (i.e. the term name of the right-hand side is one of those specified above) is only applied non-recursively, and only the first time that pragmatics is called on the utterance. Put rules that have this format into the file specified by the -pragrules flag in your config file, e.g. demos.prag
 
-Any rule in a different format is applied recursively, or in other words, can be applied to any sub-portion of the semantic expression. The file for NLP recursive rules should be specified by the -recursive flag, and the file for NLG recursive rules should be specified by the -gen flag.
-
 If for any reason you wish one rule to take precedence over another, it should be placed closer to the top of the file.
 
 The rule may extract two separate meanings. In this example non-recursive ruleset:
