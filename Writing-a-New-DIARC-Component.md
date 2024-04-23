@@ -18,7 +18,7 @@ public class SuperFancyComponent extends DiarcComponent {
 
 By extending DiarcComponent, this is what you get for free.
 1. TRADE Registration
-2. Ability to start your class with ant launch -Dmain=edu.tufts.hrilab.your.class
+2. Ability to start your class with ./gradlew launch -Pmain=edu.tufts.hrilab.your.class
 3. A SLF4J logger named `log`
 4. TRADE group handling:
    * Set class's TRADE groups with `--args="-group group1 group2"`
