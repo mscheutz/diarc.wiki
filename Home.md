@@ -19,3 +19,7 @@ ROS with DIARC (diarcRos)
 -----------------
 - [Using ROS with DIARC](DIARC-ROS)
 - For ROS-Specific information, see the [ROS Wiki](http://wiki.ros.org/) or [ROS Answers](https://answers.ros.org/questions/)
+
+Unit and Integration Tests
+-----------------
+- [DIARC Tests](DIARC-Tests)
