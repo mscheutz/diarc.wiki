@@ -8,14 +8,14 @@ TRADE User Guides
 - [Logging in DIARC](./Logging-(SLF4J-and-logback)): how to configure logging levels.
 
 DIARC Component-Specific Guides
--------------------------------
+-----------------
 - [Action Script Language (ASL)](./Action-Script-Language-(ASL))
 - [Parser](./Parser)
 - [Pragmatics](./Pragmatics)
 - [Simspeech](./Simspeech)
 - [Vision Component](Vision-Component)
 
-ROS
----
-- Please see the top level readme for information on using ROS with Diarc
+ROS with DIARC (diarcRos)
+-----------------
+- [Using ROS with DIARC](DIARC-ROS)
 - For ROS-Specific information, see the [ROS Wiki](http://wiki.ros.org/) or [ROS Answers](https://answers.ros.org/questions/)
