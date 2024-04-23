@@ -1,6 +1,6 @@
 ## Parser
 
-Our most commonly used parser is the TLDL Parser Component, which uses lambda calculus to assemble a semantic representation of an input utterance based on a dictionary specified in the configuration file:
+Our most commonly used parser is the TLDL Parser Component, which uses lambda calculus to assemble a semantic representation of an input utterance based on a dictionary specified in the loaded dictionary file:
 
 ```
 DiarcComponent.createInstance(edu.tufts.hrilab.slug.parsing.TLDL.TLDLParserComponentImpl.class, "-dict robotLanguage.dict");
