@@ -19,9 +19,9 @@ public class SuperFancyComponent extends DiarcComponent {
 By extending DiarcComponent, this is what you get for free.
 1. TRADE Registration
 2. Ability to start your class with ant launch -Dmain=edu.tufts.hrilab.your.class
-3. A log4j logger named `log`
+3. A SLF4J logger named `log`
 4. TRADE group handling:
-   * Set class's TRADE groups with `-Dargs="-group group1 group2"`
+   * Set class's TRADE groups with `--args="-group group1 group2"`
    * Get class's own TRADE groups with `getMyGroups` and `getMyGroupConstraints` methods.
 5. Get class's own TRADE services with `getMyService`. This is often useful for callbacks.
 
