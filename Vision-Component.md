@@ -21,4 +21,4 @@ Table of Contents
 
 [Debugging Vision (c/c++)](Debugging-Vision)
 
-[Adding Vision Capabilities](Adding Vision Capabilities)
+[Adding Vision Capabilities](Adding-Vision-Capabilities)
