@@ -3,7 +3,7 @@
 Our most commonly used parser is the TLDL Parser Component, which uses lambda calculus to assemble a semantic representation of an input utterance based on a dictionary specified in the configuration file:
 
 ```
-DiarcComponent.createInstance(com.slug.parsing.TLDL.TLDLParserComponentImpl.class, "-dict robotLanguage.dict");
+DiarcComponent.createInstance(edu.tufts.hrilab.slug.parsing.TLDL.TLDLParserComponentImpl.class, "-dict robotLanguage.dict");
 ```
 
 Replace robotLanguage.dict with whatever dictionary you decide to use. The recommended all-purpose dictionary is templatedict.dict, which contains dictionary entries for most demos in the lab. If you edit this template, please ensure the demo language is still parseable.
