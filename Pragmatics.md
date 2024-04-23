@@ -1,10 +1,10 @@
-The Pragmatics Component extracts both literal and non-literal meaning from the existing semantics in the parsed utterance, using files of rulesets specified in the configuration file:
+The Pragmatics Component extracts both literal and non-literal meaning from the existing semantics in the parsed utterance, using files of rulesets specified in the prag rules file:
 
 ```
-DiarcComponent.createInstance(com.slug.pragmatics.PragmaticsComponentImpl.class, "-pragrules demos.prag -recursive demospiecemeal.prag -gen demosgen.prag -belief -dialogue -nlg");
+DiarcComponent.createInstance(com.slug.pragmatics.PragmaticsComponentImpl.class, "-pragrules demos.prag -genrules demosgen.prag");
 ```
 
-Each of these files contains different rules. The first, demos.prag, should contain any pragrules that transform semantics into a format recognized by the Dialogue Component:
+Each of these files contains different rules. The first, demos.prag, should contain any pragmatic rules that transform semantics into a format recognized by the Dialogue Component:
 
 ```
 STATEMENT(A,B,X,Z) := wantBel(A,B,X)							
