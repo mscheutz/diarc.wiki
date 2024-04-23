@@ -8,8 +8,6 @@ DiarcComponent.createInstance(edu.tufts.hrilab.slug.parsing.TLDL.TLDLParserCompo
 
 Replace robotLanguage.dict with whatever dictionary you decide to use. The recommended all-purpose dictionary is templatedict.dict, which contains dictionary entries for most demos in the lab. If you edit this template, please ensure the demo language is still parseable.
 
-Additionally, if you are using reference resolution in your demo (i.e. grounded references to items in the real world, most often paired with Vision), you should add "-rr" to the string of arguments passed in above.
-
 The dictionary contains entries for words or phrases with their associated syntax, semantics, and any supplemental information:
 ```
 bake; C/REF; #x.bake(?ADDRESSEE,$x)
