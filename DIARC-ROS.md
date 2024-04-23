@@ -26,7 +26,7 @@ diarc.rosVersion=yourRosDistro
 diarc.enableRos=true
 ```
 
-If your project uses ROS out of the box (i.e. no third party packages, no custom messages), you can now run your configs using [the method outlined here](#running-a-config-exprimental) 
+If your project uses ROS out of the box (i.e. no third party packages, no custom messages), you can now run DIARC components and DIARC configurations that use ROS using [the method outlined here](#running-a-config-exprimental) 
 
 ### Using third party packages
 
