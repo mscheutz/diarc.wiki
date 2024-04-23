@@ -6,7 +6,7 @@ To avoid having to install from source, use this PPA.
 Ubuntu 18.04:
 ```
 sudo add-apt-repository ppa:alfonsosanchezbeato/opencv-tracking
-sudo apt-get install libopencv-contrib-dev
+sudo apt install libopencv-contrib-dev
 ```
 Ubuntu 20.04
 TBD
@@ -41,7 +41,7 @@ INSTALL
 
 Install dependencies:
 
-     $ sudo apt-get install libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev
+     $ sudo apt install libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev
 
 Then configure vision to use GSteamer
 
