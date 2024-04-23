@@ -67,5 +67,3 @@ addRosSource("examplePackageName", listOf(
 ```
 
 The final argument can be fully omitted if your package has no dependencies.
-
-You're now good to use your new package in the [method described above](#using-third-party-packages).
