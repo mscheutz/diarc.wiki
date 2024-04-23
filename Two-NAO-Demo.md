@@ -99,7 +99,7 @@ Flags:
 A component responsible for managing and executing the system's tasks. It carries out actions based on the state of the world, and keeps track of any changes. Includes functionality such as planning, low level execution, performance assessment, and goal/action verification. 
 
 Flags:
-- beliefinitfile: A path to prolog file(s), which contains semantic information useful to the system on startup, such as what agents exist in the world and rules about the relationships between these agents (e.g., supervisor, administrator, etc). See the [belief page](./Belief)
+- beliefinitfile: A path to prolog file(s), which contains semantic information useful to the system on startup, such as what agents exist in the world and rules about the relationships between these agents (e.g., supervisor, administrator, etc). See the [BeliefComponent](./Belief-Component)
 - asl: A path to ASL (action script language) file(s), which describes actions that the robots can take. These actions often have additional semantic information related to them, such as preconditions and effects. See the [ASL page](./Action-Script-Language-(ASL))
 - goal: A task to start with the system. In this case, we tell the system to start listening for user commands.
 
