@@ -6,7 +6,7 @@
 
 Table of Contents
 ================================
-[Required Dependencies](Required Dependencies)
+[Required Dependencies](Required-Dependencies)
 
 [Optional Dependencies](Optional Dependencies)
 
