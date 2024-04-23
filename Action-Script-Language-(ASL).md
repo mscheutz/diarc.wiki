@@ -1,5 +1,4 @@
-
-This page offers a (non-exhaustive) crash course in writing DIARC action scripts (ASL). A single .asl file can contain 1 or more actions.
+Action Script Language (ASL) is the custom DIARC language for writing action scripts. These files are loaded into the GoalManger DIARC component and define the set of actions available to an instance of DIARC. This page offers a (non-exhaustive) crash course in writing ASL and is intended to serve as a reference for syntax and to demonstrate the kinds of things that can be done with ASL. Note that a single .asl file can contain 1 or more actions.
 
 [ASL Actions](#asl-actions)
 
@@ -23,6 +22,9 @@ This page offers a (non-exhaustive) crash course in writing DIARC action scripts
 Skeleton of a single ASL action.
 
 ```
+    import edu.tufts.hrilab.fol.Symbol; 
+
+
     (Symbol ?optionalReturnArg1, Symbol ?optionalReturnArg2) = action_name(Symbol ?inputArg1, Symbol ?inputArg2) {
       Symbol !localArg1;
       Symbol !localArg2;
@@ -44,9 +46,10 @@ Skeleton of a single ASL action.
 ```
 (Symbol ?optionalReturnArg1, Symbol ?optionalReturnArg2) = action_name(Symbol ?inputArg1, Symbol ?inputArg2)
 ```
+The argument types (e.g., Symbol) in ASL are normal Java classes. Symbol (actually edu.tufts.hrilab.fol.Symbol) is a common class used
+in the DIARC logical representation (others include Variable, Predicate).
 
-**NOTE**
-: Every action automatically has an implicit `Symbol ?actor` argument that defines the actor executing the action.
+**NOTE: Every action automatically has an implicit `Symbol ?actor` as the first argument that defines the actor executing the action.**
 
 
 ## Pre-condition examples
