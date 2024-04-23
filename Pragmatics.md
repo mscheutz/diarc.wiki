@@ -1,4 +1,4 @@
-The Pragmatics Component extracts both literal and non-literal meaning from the existing semantics in the parsed utterance, using files of rulesets specified in the prag rules file:
+The Pragmatics Component extracts both literal and non-literal meaning from the existing semantics in the parsed utterance, using files of rulesets specified in the pragmatic rules file:
 
 ```
 DiarcComponent.createInstance(com.slug.pragmatics.PragmaticsComponentImpl.class, "-pragrules demos.prag -genrules demosgen.prag");
