@@ -213,6 +213,23 @@ try {
 }
 ```
 
+# Observers
+
+An observer is a special kind of action that attempts to observe some state S (defined by the input argument). An observer must implement a specific action signature and use a special "observes" tag in the action, used to advertise the state(s) that can be observed.
+
+If state S is observed, the (potentially empty) bindings of the observation are returned, and if the state is not observed, an empty list is returned.
+
+```
+(java.util.List ?return) = checkFor(Predicate ?predicate) {
+  java.util.Map !bindings;
+  Symbol !x;
+
+  observes : see(?actor,!x);
+
+  // define body of observer here -- uses same syntax as normal ASL scripts
+}
+```
+
 # Recovery policies
 
 Recovery policies are a special kind of ASL action that define what to do when an action or goal fails, and when a particular recovery policy can be applied. This is the basic recovery policy syntax with a single example below.
@@ -253,22 +270,5 @@ Example:
   op:log("debug", "executing recovery policy to repair failed condition in execution for condition: ?failureReasons");
   act:stopAllSearches();
   act:goToPose(carry);
-}
-```
-
-# Observers
-
-An observer is a special kind of action that attempts to observe some state S (defined by the input argument). An observer must implement a specific action signature and use a special "observes" tag in the action, used to advertise the state(s) that can be observed.
-
-If state S is observed, the (potentially empty) bindings of the observation are returned, and if the state is not observed, an empty list is returned.
-
-```
-(java.util.List ?return) = checkFor(Predicate ?predicate) {
-  java.util.Map !bindings;
-  Symbol !x;
-
-  observes : see(?actor,!x);
-
-  // define body of observer here -- uses same syntax as normal ASL scripts
 }
 ```
