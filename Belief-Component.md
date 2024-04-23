@@ -1,7 +1,7 @@
 ## Overview
-The belief component is essentially a logical knowledgebase in DIARC. All knowledge is stored in the form of predicates that can be asserted, retracted, or queried. Rules (in the form of Horn clauses) can also be manipulated in this way, and will be used when querying. The underlying reasoner for belief is, by default, prolog. 
+The BeliefComponent is the logical knowledge base in DIARC. All knowledge is stored in the form of predicates that can be asserted, retracted, or queried. Rules (in the form of Horn clauses) can also be manipulated in this way, and will be used when querying. The underlying reasoner for the BeliefComponent is, by default, prolog. 
 
-The GoalManager comes with a belief component, which is registered with TRADE.
+The GoalManager automatically starts a BeliefComponent, which is registered with TRADE.
 
 ## Init files
 If there is information you would like in your knowledgebase on startup, you can make a prolog file and pass it into the Goal Manager (see [Two Nao Demo](./two-nao-demo). This prolog file can contain any predicates, but some the used system wide:
