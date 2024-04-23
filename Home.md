@@ -13,7 +13,7 @@ DIARC Component-Specific Guides
 - [Parser](./Parser)
 - [Pragmatics](./Pragmatics)
 - [Simspeech](./Simspeech)
-- [Vision]: (./Vision-Component)
+- [Vision Component](Vision-Component)
 
 ROS
 ---
