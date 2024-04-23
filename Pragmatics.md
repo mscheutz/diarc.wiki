@@ -70,5 +70,3 @@ RULES
 <utterance> := <desired direct semantics>; <desired indirect semantics>
 ENDSET
 ```
-
-[Previous section: Parser](https://hrilab.tufts.edu:22280/ade/ade/-/wikis/Parser)
