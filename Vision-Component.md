@@ -19,6 +19,6 @@ Table of Contents
 
 [Running Vision](Running-Vision)
 
-[Debugging Vision (c/c++)](Debugging Vision)
+[Debugging Vision (c/c++)](Debugging-Vision)
 
 [Adding Vision Capabilities](Adding Vision Capabilities)
