@@ -15,9 +15,9 @@ Table of Contents
 ================================
 [Required Dependencies](Required-Dependencies)
 
-[Optional Dependencies](Optional Dependencies)
+[Optional Dependencies](Optional-Dependencies)
 
-[Running Vision](Running Vision)
+[Running Vision](Running-Vision)
 
 [Debugging Vision (c/c++)](Debugging Vision)
 
