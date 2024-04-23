@@ -89,7 +89,11 @@ Flags:
 You can see that two different NAO components are being created here, one for each NAO robot. You'll also notice the `groups` flag, which is used to distinguish these two components from one another, and is conceptually similar to the idea of a namespace.
 
 ### Mock Nao
-The default settings of this configuration (mockNao=true) enable the use of "mock" NAO components instead of the real robots. The mock components implement the same interface as the real NaoComponents, and serve as a simplified stand-in when the real robots are not available. For the mock components here, only the groups information is needed.
+The default settings of this configuration (mockNao=true) enable the use of "mock" NAO components instead of the real robots. The mock components implement the same interface as the real NaoComponents, and serve as a simplified stand-in when the real robots are not available. For the mock components here, only the groups information is needed, but we can optionally set some "sensing" flags.
+
+Flags: 
+- obstacle: set whether NAO sees an obstacle (default: false)
+- floorSupport: set whether NAO sees floor support (default: true)
 
 ### Goal Manager
 A component responsible for managing and executing the system's tasks. It carries out actions based on the state of the world, and keeps track of any changes. Includes functionality such as planning, low level execution, performance assessment, and goal/action verification. 
