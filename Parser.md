@@ -80,6 +80,3 @@ turn; VERBTD ; turn
 
 your; NP[your] / N ; # x. $x
 ```
-
-Then run the config, enter an utterance into the Simspeech GUI, and check the terminal logging to see the robot's response.
-Check the dialogue and belief GUIs as well to see how the utterance was processed by the robot.
