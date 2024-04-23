@@ -22,23 +22,23 @@ Action Script Language (ASL) is the custom DIARC language for writing action scr
 Skeleton of a single ASL action.
 
 ```
-    import edu.tufts.hrilab.fol.Symbol; 
+import edu.tufts.hrilab.fol.Symbol; 
 
 
-    (Symbol ?optionalReturnArg1, Symbol ?optionalReturnArg2) = action_name(Symbol ?inputArg1, Symbol ?inputArg2) {
-      Symbol !localArg1;
-      Symbol !localArg2;
+(Symbol ?optionalReturnArg1, Symbol ?optionalReturnArg2) = action_name(Symbol ?inputArg1, Symbol ?inputArg2) {
+  Symbol !localArg1;
+  Symbol !localArg2;
 
-      conditions : {
-        // ...
-      }
+  conditions : {
+    // ...
+  }
 
-      effects : {
-        // ...
-      }
+  effects : {
+    // ...
+  }
 
-      // ASL body
-    }
+  // ASL body
+}
 ```
 
 ## ASL action signature
@@ -58,10 +58,10 @@ Pre-conditions must hold before the body of an action can execute. If one or mor
 fail, the action fails and the body is not execute.
 
 ```
-    conditions : {
-      pre infer : not(holding(?actor, ?obj));  // "infer" --> look up in state machine
-      pre obs : at(?actor, ?loc);              // "obs" --> execute action to observe state
-    }
+conditions : {
+  pre infer : not(holding(?actor, ?obj));  // "infer" --> look up in state machine
+  pre obs : at(?actor, ?loc);              // "obs" --> execute action to observe state
+}
 ```
 
 ## Overall-condition examples
@@ -70,13 +70,13 @@ Overall conditions must hold for the duration of the action body. If one or more
 is not met during action execution, the action fails.
 
 ```
-    conditions : {
-      overall obs : camera(?actor,on);
-      or : {                                   // disjunctive overall condition using infer and obs
-        overall obs : not(see(?actor,?obj));
-        overall infer: not(propertyOf(?obj,solid)));
-      }
-    }
+conditions : {
+  overall obs : camera(?actor,on);
+  or : {                                   // disjunctive overall condition using infer and obs
+    overall obs : not(see(?actor,?obj));
+    overall infer: not(propertyOf(?obj,solid)));
+  }
+}
 ```
 
 ## Success effect examples
@@ -85,10 +85,10 @@ Effects are checked after the body of an action is executed. If one or more effe
 the action fails. There are also failure effects and non-performance effects which are not covered here.
 
 ```
-    effects : {
-      success infer : at(?actor, ?obj);       // "infer" --> look up in state machine
-      success obs : holding(?actor, ?obj);    // "obs" --> execute action to observe state
-    }
+effects : {
+  success infer : at(?actor, ?obj);       // "infer" --> look up in state machine
+  success obs : holding(?actor, ?obj);    // "obs" --> execute action to observe state
+}
 ```
 
 
@@ -103,16 +103,16 @@ Operators are used to call arithmetic, comparison, and logical operators, standa
 and other miscellaneous operators (log, sleep, etc). This is a non-exhaustive list of examples.
 
 ```
-    // op example 1
-    while (op:lt(?i, 10)) {
-      op:log("info", "i=?i");
-      ?i = op:++(?i);
-    }
+// op example 1
+while (op:lt(?i, 10)) {
+  op:log("info", "i=?i");
+  ?i = op:++(?i);
+}
 ```
 
 ```
-    // op examples 2 -- calling static Java method and assigning result to ?failCond
-    ?failCond = op:invokeStaticMethod("com.fol.Factory", "createPredicate", "not(propertyOf(?actor,moving))");
+// op examples 2 -- calling static Java method and assigning result to ?failCond
+?failCond = op:invokeStaticMethod("com.fol.Factory", "createPredicate", "not(propertyOf(?actor,moving))");
 ```
 
 ### Actions (act:)
@@ -121,22 +121,22 @@ Actions are used to call primitive actions and other ASL actions. If an action s
 the failure is propagated much like an exception, and can optionally be handled with try/catch/finally.
 
 ```
-    // ?actor picks up ?obj
-    act:pick_up(?obj);
+// ?actor picks up ?obj
+act:pick_up(?obj);
 ```
 
 ```
-    // change the actor executing the action (for multi-agent scenarios)
-    // ?otherActor picks up ?obj
-    ?otherActor.act:pick_up(?obj);
+// change the actor executing the action (for multi-agent scenarios)
+// ?otherActor picks up ?obj
+?otherActor.act:pick_up(?obj);
 ```
 
 ```
-    // using an action in a conditional prevents the action script from failing if the isMoving action is not successful
-    // (~ here is negation)
-    if (~act:isMoving()) {
-      op:log("info", "?actor is not moving");
-    }
+// using an action in a conditional prevents the action script from failing if the isMoving action is not successful
+// (~ here is negation)
+if (~act:isMoving()) {
+  op:log("info", "?actor is not moving");
+}
 ```
 
 ### Observations (obs:)
@@ -145,17 +145,17 @@ Observations are used to call observer actions that observe if some state S is t
 if an observation is not made, the action script fails.
 
 ```
-    // ?actor observes if touching(?otherActor, ?obj) is true
-    obs:touching(?otherActor, ?obj);
+// ?actor observes if touching(?otherActor, ?obj) is true
+obs:touching(?otherActor, ?obj);
 ```
 
 ```
-    // using obs in a conditional prevents the action from failing if the observation is not successful
-    if (obs:touching(?otherActor, ?obj))) {
-      op:log("info", "touching ?boj observed");
-    } else {
-      op:log("info", "touching ?obj NOT observed");
-    }
+// using obs in a conditional prevents the action from failing if the observation is not successful
+if (obs:touching(?otherActor, ?obj))) {
+  op:log("info", "touching ?boj observed");
+} else {
+  op:log("info", "touching ?obj NOT observed");
+}
 ```
 
 ### Goals (goal:)
@@ -164,17 +164,17 @@ Goals are used to submit sub-goals which can dynamically use a task planner to p
 to achieve state S. Similar to actions and observations, goals that fail to be achieved, cause the action script to fail.
 
 ```
-    // submit sub-goal to achieve state S
-    goal:at(?actor, ?location);
+// submit sub-goal to achieve state S
+goal:at(?actor, ?location);
 ```
 
 ```
-    // using goal in a conditional prevents the action from failing
-    if (goal:at(?actor, ?location)) {
-      op:log("info", "goal achieved");
-    } else {
-      op:log("info", "goal failed");
-    }
+// using goal in a conditional prevents the action from failing
+if (goal:at(?actor, ?location)) {
+  op:log("info", "goal achieved");
+} else {
+  op:log("info", "goal failed");
+}
 ```
 
 ### Control flow
@@ -182,35 +182,35 @@ to achieve state S. Similar to actions and observations, goals that fail to be a
 Other ASL control flow examples:
 
 ```
-    // explicit exit with failure, setting the failure status, and failure justification
-    if (~act:isMoving()) {
-      !failCond = op:invokeStaticMethod("com.fol.Factory", "createPredicate", "not(moving(?actor))");
-      exit(FAIL, !failCond);
-    }
+// explicit exit with failure, setting the failure status, and failure justification
+if (~act:isMoving()) {
+  !failCond = op:invokeStaticMethod("com.fol.Factory", "createPredicate", "not(moving(?actor))");
+  exit(FAIL, !failCond);
+}
 ```
 
 ```
-    // return from an action script body without failure. This will still execute the effect checks, which could
-    // still lead to failure/success.
-    if (~act:isMoving()) {
-      op:log("info", "?actor is not moving");
-      return;
-    }
+// return from an action script body without failure. This will still execute the effect checks, which could
+// still lead to failure/success.
+if (~act:isMoving()) {
+  op:log("info", "?actor is not moving");
+  return;
+}
 ```
 
 ```
-    // try/catch/finally example
-    // possible catch options are the ActionStatus options
-    try {
-      act:walkForward();
-    } catch(FAIL_PRECONDITIONS, !error) {
-      op:log("info", "Cannot walk forward: !error");
-    } catch(FAIL_OVERALLCONDITIONS, !error) {
-      op:log("info", "Cannot keep walking: !error");
-    } finally {
-      act:stopMoving();
-      op:log("info", "In finally block.");
-    }
+// try/catch/finally example
+// possible catch options are the ActionStatus options
+try {
+  act:walkForward();
+} catch(FAIL_PRECONDITIONS, !error) {
+  op:log("info", "Cannot walk forward: !error");
+} catch(FAIL_OVERALLCONDITIONS, !error) {
+  op:log("info", "Cannot keep walking: !error");
+} finally {
+  act:stopMoving();
+  op:log("info", "In finally block.");
+}
 ```
 
 # Recovery policies
