@@ -13,8 +13,7 @@ DIARC Component-Specific Guides
 - [Parser](./Parser)
 - [Pragmatics](./Pragmatics)
 - [Simspeech](./Simspeech)
-- Vision: [see the vision repository wiki](https://hrilab.tufts.edu:22280/ade/vision/-/wikis/home)
-
+- [Vision]: (./Vision)
 
 ROS
 ---
