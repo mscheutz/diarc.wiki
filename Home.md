@@ -1,8 +1,11 @@
 Table of Contents
 =================
-TRADE User Guides
+DIARC Demo Configurations
 -----------------
-- [Understanding an Existing DIARC Configuration](./two-nao-demo): A walkthrough of a DIARC configuration file.
+- [Two Nao Robots Demo](./two-nao-demo)
+
+DIARC User Guides
+-----------------
 - [Writing a New DIARC Component](./Writing-a-New-DIARC-Component): how to contribute your own content to the codebase.
 - [TRADE Overview](TRADE-Overview): A conceptual overview of TRADE and how to go beyond the quick-start.
 - [Logging in DIARC](./Logging-(SLF4J-and-logback)): how to configure logging levels.
