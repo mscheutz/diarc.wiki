@@ -1,5 +1,3 @@
-# DIARC Unity Space Station Simulation
-
 [Repo](https://github.com/hrilabtufts/DIARC_Space_Station_Simulation)
 
 This repository contains the DIARC space station simulation comprised of two executables and a script for launching the docker containers and services required to simulate a PR2 running DIARC.
