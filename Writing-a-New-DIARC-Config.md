@@ -164,7 +164,7 @@ Please note that this GUI is largely for developer/debugging use.
 
 ## Adding Parse Rules
 
-Let's work on calling this action with natural language. We'll start by adding a few components to `ExampleConfig.java` BEFORE the Goal manager. For a breakdown on what all of these components do, please see [[walking through]].
+Let's work on calling this action with natural language. We'll start by adding a few components to `ExampleConfig.java` BEFORE the Goal manager. For a breakdown on what all of these components do, please see [the config walkthrough](./Writing-a-New-DIARC-Config).
 
 ```
 createInstance(edu.tufts.hrilab.slug.listen.ListenerComponent.class);  
@@ -193,7 +193,7 @@ createInstance(GoalManagerImpl.class,
 
 Running this spawns a new GUI with an empty text entry box at the bottom. Type "hello" into it. It should log "Hello Marlow".
 
-Let's write some new language rules for our new custom action by adding a [[dict]] file. These also live in `core`, so let's make a new one at:
+Let's write some new language rules for our new custom action by adding a dictionary file. These also live in `core`, so let's make a new one at:
 `core/src/main/resources/config/edu/tufts/hrilab/slug/parsing/tldl/exampleLanguage.dict`
 
 We'll add some language to tell the robot to go to a pose.
@@ -203,7 +203,7 @@ pose1; POSE; pose1
 go to; C/POSE; #x.myAction(?ADDRESSEE, $x)
 ```
 
-The first line here defines a new pose, and the second defines an utterance "go to" that expects a pose, which corresponds to our action. For more information on writing parse rules, please see [[parse rules]]
+The first line here defines a new pose, and the second defines an utterance "go to" that expects a pose, which corresponds to our action. For more information on writing parse rules, please see [Parser](./Parser)
 
 We can now add this to our parser args:
 
@@ -268,4 +268,4 @@ public class ExampleConfig extends DiarcConfiguration {
 
 ## Wrapping up
 
-There may be some configuration files that were not explained in this tutorial, such as `nlg.asl` or `demos.pl`. If there is a specific component you would like more information on, please check the rest of the wiki for component-specific documentation. We also have a [[walkthrough of an existing config]], which goes through more flags and their uses.
+There may be some configuration files that were not explained in this tutorial, such as `nlg.asl` or `demos.pl`. If there is a specific component you would like more information on, please check the rest of the wiki for component-specific documentation. We also have a [walkthrough of an existing config](./two-nao-demo), which goes through more flags and their uses.
