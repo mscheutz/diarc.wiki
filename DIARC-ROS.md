@@ -43,17 +43,16 @@ If your project uses third party ROS packages such as kortex, fetch, ihmc, etc, 
    Dependencies added this way will be applied to ALL configs on run in this project, but are overridden by method 1. 
 
 See the list below for a list of supported packages.
-1. common 
-2. moveit
-3. map
-4. movebase
-5. kortex
-6. fetch
-7. lidar
-8. imu
-9. pr2
-10. spot
-11. tower
+1. moveit
+2. map
+3. movebase
+4. kortex
+5. fetch
+6. lidar
+7. imu
+8. pr2
+9. spot
+10. tower
 
 ### Adding new source sets
 
