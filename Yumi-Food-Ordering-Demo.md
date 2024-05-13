@@ -11,7 +11,7 @@ Running
 -------
 
 To run the configuration, cd to your DIARC_HOME and run:
-`./gradlew launch -Pmain=edu.tufts.hrilab.config.nao.YumiFoodOrderingMock`
+`./gradlew launch -Pmain=edu.tufts.hrilab.config.YumiFoodOrderingMock`
 
 The configuration has a `test` argument, which allows it to be configured either for an associated integration test, or for running the mock version of the demo.
 
