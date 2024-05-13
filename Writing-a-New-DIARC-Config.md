@@ -85,7 +85,7 @@ You should see the following output:
 
 ## Adding DIARC Components
 
-From here, we can add whatever [[DIARC components]] we want such as robots, language, vision, etc. In order to do this, we simply need to call `createInstance` on any DIARC component in the codebase. Let's start with the `GoalManager`, which you can read more about [[here]].
+From here, we can add whatever [DIARC components](./Writing-a-New-DIARC-Component) we want such as robots, language, vision, etc. In order to do this, we simply need to call `createInstance` on any DIARC component in the codebase. Let's start with the `GoalManager`.
 
 In `runConfiguration` let's add:
 
@@ -136,7 +136,7 @@ public class ExampleConfig extends DiarcConfiguration {
 
 ## Adding Actions
 
-We can add additional actions by creating an [[action script]]. Action scripts live in the `core` gradle subproject, in the directory of the same name. Let's make a new file at:
+We can add additional actions by creating an [action script](./Action-Script-Language-(ASL)). Action scripts live in the `core` gradle subproject, in the directory of the same name. Let's make a new file at:
 `core/src/main/resources/config/edu/tufts/hrilab/action/asl/example/exampleScript.asl`
 
 We can now write a simple action:
