@@ -164,7 +164,7 @@ Please note that this GUI is largely for developer/debugging use.
 
 ## Adding Parse Rules
 
-Let's work on calling this action with natural language. We'll start by adding a few components to `ExampleConfig.java` BEFORE the Goal manager. For a breakdown on what all of these components do, please see [the config walkthrough](./Writing-a-New-DIARC-Config).
+Let's work on calling this action with natural language. We'll start by adding a few components to `ExampleConfig.java` BEFORE the Goal manager. For a breakdown on what all of these components do, please see [the config walkthrough](./two-nao-demo).
 
 ```
 createInstance(edu.tufts.hrilab.slug.listen.ListenerComponent.class);  
