@@ -6,9 +6,9 @@ This tutorial will walk you through how to set up a custom DIARC component with 
 The tutorial is laid out as follows:
 
 1. [Setup](#Setup)
-2. [Adding DIARC Components](#Adding DIARC Components)
-3. [Adding Actions](#Adding Actions)
-4. [Adding Parse Rules](#Adding Parse Rules)
+2. [Adding DIARC Components](#Adding-DIARC-Components)
+3. [Adding Actions](#Adding-Actions)
+4. [Adding Parse Rules](#Adding-Parse-Rules)
 
 ## Setup
 
