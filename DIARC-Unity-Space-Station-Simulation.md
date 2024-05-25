@@ -1,6 +1,4 @@
-[Repo](https://github.com/hrilabtufts/DIARC_Space_Station_Simulation)
-
-This repository contains the DIARC space station simulation comprised of two executables and a script for launching the docker containers and services required to simulate a PR2 running DIARC.
+This repository contains the DIARC space station simulation comprised of two executables and a script for launching the docker containers and services required to simulate a PR2 running DIARC.  The simulation environment has been used to study the utility of shared mental models and proactive robot behavior in mixed-initiative human-machine teams where a human instructor interacts with two fully autonomous robots in natural language in a collaborative team task situated in a space station.  For details about the experimental setup, the various parameters as well as results from two different studies see [Edgar et al. 2024]{https://hrilab.tufts.edu/publications/edgaretal24/} and [Gervits et al. 2020]{https://hrilab.tufts.edu/publications/Gervits2020AAMAS/}.
 
 ## Quickstart
 
