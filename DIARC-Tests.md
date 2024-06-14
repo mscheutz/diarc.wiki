@@ -18,4 +18,4 @@ The tests in DIARC are divided into two categories: (1) core unit tests and (2) 
 
 Other advances testing options:
 * `-Pdiarc.testLogging=true` to run tests with logging turned on.
-* `-PgenerativeMode=true` To run an integration test in generative mode (i.e., generative ground truth for test output).
+* `-Pdiarc.generativeMode=true` To run an integration test in generative mode (i.e., generative ground truth for test output). NOTE: Older  DIARC versions (pre 0.1.4-ALPHA) use the `-PgenerativeMode=true` flag.
