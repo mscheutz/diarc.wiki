@@ -6,7 +6,7 @@ Any Java class can make TRADE service calls and register its services with TRADE
 
 To write a new DiarcComponent, your class just needs to extend the DiarComponent. All additional functionality is completely optional.
 
-```
+```java
 import edu.tufts.hrilab.diarc.DiarcComponent;
 
 public class SuperFancyComponent extends DiarcComponent {
@@ -34,7 +34,7 @@ These two methods need to be implemented if your DiarcComponent needs to handle 
 `parseArgs` is called after construction, so it's easy to set default values at declaration.
 
 Here is a simple example.
-```
+```java
 @Override
 protected List<Option> additionalUsageInfo() {
   List<Option> options = new ArrayList<>();
@@ -56,7 +56,7 @@ protected void parseArgs(CommandLine cmdLine) {
 
 It's often helpful to delay instantiation of some classes or threads until after `parseArgs` has been called so that initialization can make use of values that are set at runtime. The `init` method is called after construction and after parseArgs.
 
-```
+```java
 @Override
 protected void init() {
   // instantiate stuff here
@@ -69,7 +69,7 @@ protected void init() {
 
 If your class needs to run code in a dedicated thread that executes every N milliseconds, then you can implement the `executionLoop` method which will be called every `executionLoopCycleTime` milliseconds (you can override the default 100ms). Just be sure to set the `shouldRunExecutionLoop` to true.
 
-```
+```java
 public class SuperFancyComponent extends DiarcComponent {
   public SuperFancyComponent() {
     super();
