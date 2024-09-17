@@ -17,40 +17,40 @@ DIARC configs live in the `config` gradle subproject, in the directory of the sa
 
 Let's start with declaring a new class that extends `DiarcConfiguration` abstract class, which requires we implement the `void runConfiguration()` method.
 
-```
+```java
 package edu.tufts.hrilab.config.example;
 import edu.tufts.hrilab.diarc.DiarcConfiguration;  
   
 public class ExampleConfig extends DiarcConfiguration {  
-    @Override  
-    public void runConfiguration() {  
-		// TODO
-    }  
+  @Override  
+  public void runConfiguration() {  
+    // TODO
+  }  
 }
 ```
 
  We'll also add a `main` to instantiate and call this configuration, and a `Logger` to log print to the terminal. Remember to import with `import org.slf4j.Logger` and `import org.slf4j.LoggerFactory`.
   
-```
-	// Get the logger for this configuration
-	protected static Logger log = LoggerFactory.getLogger(ExampleConfig.class);  
+```java
+// Get the logger for this configuration
+protected static Logger log = LoggerFactory.getLogger(ExampleConfig.class);  
     
-    // start the configuration  
-    public static void main(String[] args) {  
-        DiarcConfiguration config = new ExampleConfig();  
-        config.runConfiguration();  
-    }  
+// start the configuration  
+public static void main(String[] args) {  
+  DiarcConfiguration config = new ExampleConfig();  
+  config.runConfiguration();  
+}  
 ```
 
 Now let's add a bit to `runConfiguration`, just to check everything is working.
 
-```
-		log.info("Hello world!")
+```java
+log.info("Hello world!")
 ```
 
 Your final class should look like:
 
-```
+```java
 package edu.tufts.hrilab.config.example;  
   
 import edu.tufts.hrilab.diarc.DiarcConfiguration;  
@@ -89,16 +89,16 @@ From here, we can add whatever [DIARC components](./Writing-a-New-DIARC-Componen
 
 In `runConfiguration` let's add:
 
-```
-	createInstance(GoalManagerImpl.class, "-editor -beliefinitfile agents/agents.pl");
+```java
+createInstance(GoalManagerImpl.class, "-editor -beliefinitfile agents/agents.pl");
 ```
 
 Remember to import with `import edu.tufts.hrilab.action.GoalManagerImpl;`. 
 
 Running this should bring up the Goal Manager gui, from which you can see what actions the robot has available by default. Let's add an arm via `MockMoveItComponent`. 
 
-```
-	createInstance(MockMoveItComponent.class);
+```java
+createInstance(MockMoveItComponent.class);
 ```
 
 Remember to import with import `edu.tufts.hrilab.moveit.MockMoveItComponent`. 
@@ -107,7 +107,7 @@ You should now be able to see various actions added by the MoveIt component, suc
 
 Your final class should look like:
 
-```
+```java
 package edu.tufts.hrilab.config.example;  
   
 import edu.tufts.hrilab.action.GoalManagerImpl;
@@ -123,7 +123,7 @@ public class ExampleConfig extends DiarcConfiguration {
   @Override  
   public void runConfiguration() {  
     createInstance(MockMoveItComponent.class, "");  
-	createInstance(GoalManagerImpl.class, "-editor -beliefinitfile agents/agents.pl");
+    createInstance(GoalManagerImpl.class, "-editor -beliefinitfile agents/agents.pl");
   }  
   
   public static void main(String[] args) {  
@@ -141,20 +141,19 @@ We can add additional actions by creating an [action script](./Action-Script-Lan
 
 We can now write a simple action:
 
-```
+```java
 import edu.tufts.hrilab.fol.Symbol;  
   
-() = myAction["?actor executes this custom action"](Symbol ?pose) {  
+() = myAction(Symbol ?pose) {  
     op:log("info", "?actor received ?pose");  
     act:openGripper("arm");  
     act:goToPose(?pose);  
-}
 }
 ```
 
 Let's add this to the Goal Manager. In `ExampleConfig.java`, update it to match the following:
 
-```
+```java
 createInstance(GoalManagerImpl.class, "-editor -beliefinitfile agents/agents.pl -dbfile example/exampleScript.asl ");
 ```
 
@@ -166,7 +165,7 @@ Please note that this GUI is largely for developer/debugging use.
 
 Let's work on calling this action with natural language. We'll start by adding a few components to `ExampleConfig.java` BEFORE the Goal manager. For a breakdown on what all of these components do, please see [the config walkthrough](./two-nao-demo).
 
-```
+```java
 createInstance(edu.tufts.hrilab.slug.listen.ListenerComponent.class);  
 createInstance(TLDLParserComponent.class, "-dict templatedict.dict");  
 createInstance(PragmaticsComponent.class, "-pragrules demos.prag");  
@@ -179,7 +178,7 @@ createInstance(SimSpeechRecognitionComponent.class, "-speaker marlow");
 
 We also need to add some actions and beliefs relevant to these components by updating the Goal Manager args:
 
-```
+```java
 createInstance(GoalManagerImpl.class,  
         "-beliefinitfile agents/agents.pl demos.pl " +  
         "-dbfile example/exampleScript.asl " +  
@@ -207,14 +206,15 @@ The first line here defines a new pose, and the second defines an utterance "go 
 
 We can now add this to our parser args:
 
-```
+```java
 createInstance(TLDLParserComponent.class, "-dict templatedict.dict exampleLanguage.dict");
 ```
 
 When we run our config again, typing "go to pose1" should now execute our action, which should log: `self:agent received pose1`
 
 Your final class should look like:
-```
+
+```java
 package edu.tufts.hrilab.config.example;  
   
 import edu.tufts.hrilab.action.GoalManagerImpl;  
