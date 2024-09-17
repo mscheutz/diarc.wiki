@@ -1,4 +1,4 @@
-This page will walk you through writing a simple "hello world" example consisting of two DIARC components. One component offers a TRADE service [TODO:link] called `printHello` and the second component calls the printHello service in a loop.
+This page will walk you through writing a simple "hello world" example consisting of two DIARC components. One component offers a [TRADE service](./TRADE-Overview#quick-howto-trade) called `printHello` and the second component calls the printHello service in a loop.
 
 ## PrintHelloComponent
 
