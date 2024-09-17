@@ -2,14 +2,13 @@
 
 This is a simple example of how to use the DIARC LLMComponent to make calls to an LLM from DIARC. Note, that the use of the GoalManager component below is optional. The GoalManager in this example is used to make calls to the LLMComponent, but any DIARC component can call the services on the LLMComponent.
 
-Create a directory in the `config/src/main/java/edu/tufts/hrilab/config` folder with your name.
+Create an `example` directory at `config/src/main/java/edu/tufts/hrilab/config/example`.
 Within that directory create a .java file named LLMExampleConfig.java which will serve as your DIARC configuration class.
 
 
 ```java
-package edu.tufts.hrilab.config.yourname;
+package edu.tufts.hrilab.config.example;
 
-import edu.tufts.hrilab.diarc.DiarcComponent;
 import edu.tufts.hrilab.diarc.DiarcConfiguration;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -32,14 +31,12 @@ public class LLMExampleConfig extends DiarcConfiguration {
 }
 ```
 
-NOTE: be sure to make the following changes to the above code:
-* change the package path `edu.tufts.hrilab.config.yourname` and replace "yourname" with what you named your directory.
-* change the <endpoint-url> to point to your LLM (e.g., -endpoint http://my.llm.com:8080).
+NOTE: be sure change the <endpoint-url> to point to your LLM (e.g., -endpoint http://my.llm.com:8080).
 
 Run your new configuration file from the DIARC directory with the following command.
 
 ```bash
-./gradlew launch -Pmain=edu.tufts.hrilab.config.yourname.LLMExampleConfig
+./gradlew launch -Pmain=edu.tufts.hrilab.config.example.LLMExampleConfig
 ```
 
 You should see the model output some Javascript code print out in the terminal after the request completes.
