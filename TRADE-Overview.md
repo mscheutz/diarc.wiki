@@ -47,7 +47,7 @@ _registered_.
 Suppose we have defined the following class ` RobotArm` that
 implements various actions for a robotic arm:
 
-```
+```java
 public class RobotArm {
 ...
 
@@ -57,13 +57,13 @@ public class RobotArm {
     
     }
 
-...  
+...
 }
 ```
 The RobotArm arm class consists of a method ` openGripper` which
 can be registered and thus made available systemwide:
 
-```
+```java
 ...
 RobotArm arm = new RootArm(...);
 TRADE.register(arm,null);
@@ -86,7 +86,7 @@ the ``MyRobot'' group identifier to the registration to indicate that
 the registered method belonged to group called ``MyRobot'', possibly
 with other methods from different registered Java objects.
 
-```
+```java
 ...
 RobotArm arm = new RootArm(...);
 TRADE.register(arm,"MyRobot");
@@ -114,7 +114,7 @@ to be executed.  Groups make this link easy by allowing processes to
 discover serives at run-time, for example all methods available for
 ``MyRobot'':
 
-```
+```java
 ...
 Collection<TRADEServiceInfo> myRobotServices = TRADE.getAvailableServices(
     new TRADEServiceConstraints().inGroups("MyRobot")
@@ -137,18 +137,18 @@ returned).
 
 Suppose we want to use the ` openGripper` service:
 
-```
+```java
 ...
 for(TRADEServiceInfo service : myrobotservices) {
-    if (service.serviceString.equals("openGripper(int)") {
-        try {
-        // open the gripper with speed=3
-        service.call(void.class,3);
+  if (service.serviceString.equals("openGripper(int)") {
+    try {
+      // open the gripper with speed=3
+      service.call(void.class,3);
     } catch(TRADEException te) {
-        // handle the failure
-        ...
-        }
+      // handle the failure
+      ...
     }
+  }
 }
 ...
 ```
@@ -162,17 +162,17 @@ call failures indicated by a _TRADEException_.  If calls have to
 be made more than once, then it is advisable to save the handle and
 simply reuse it, e.g.,
 
-```
+```java
 ...
 TRADEServiceInfo myGripper;
 for(TRADEServiceInfo service : myrobotservices) {
-    if (service.serviceString.equals("openGripper(int)") {
-        myGripper = service;
-        break;
-    }
+  if (service.serviceString.equals("openGripper(int)") {
+    myGripper = service;
+    break;
+  }
 }
 try {
-    myGripper.call(void.class,3)
+  myGripper.call(void.class,3)
 } ...
 ```
 
