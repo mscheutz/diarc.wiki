@@ -30,7 +30,9 @@ public class LLMComponentExample extends DiarcConfiguration {
 }
 ```
 
-Make sure to change the package path `edu.tufts.hrilab.config.yourname` and replace "yourname" with what you named your directory.
+NOTE: be sure to make the following changes to the above code:
+* change the package path `edu.tufts.hrilab.config.yourname` and replace "yourname" with what you named your directory.
+* change the <endpoint-url> to point to your LLM (e.g., -endpoint http://my.llm.com:8080).
 
 Run your new configuration file from the DIARC directory with the following command.
 
