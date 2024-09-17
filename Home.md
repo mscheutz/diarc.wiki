@@ -2,6 +2,7 @@ Table of Contents
 =================
 DIARC Demo Configurations
 -----------------
+- [Hello World](./Hello-World-Example)
 - [Two Nao Robots Demo](./two-nao-demo)
 - [Kinova Kortex Arm with DIARC and ROS](./Using-Kinova-Kortex-arm-with-DIARC-and-ROS)
 - [Yumi Food Ordering Demo](./yumi-food-ordering-demo)
