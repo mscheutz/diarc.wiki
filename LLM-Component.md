@@ -20,7 +20,7 @@ public class LLMExampleConfig extends DiarcConfiguration {
   @Override
   public void runConfiguration() {
     createInstance(edu.tufts.hrilab.llm.LLMComponent.class, "-endpoint <endpoint-url>");
-    createInstance(edu.tufts.hrilab.action.GoalManagerImpl.class, "-goal llmExample(self) -beliefinitfile demos.pl agents/agents.pl -asl domains/llm/llmExample.asl");
+    createInstance(edu.tufts.hrilab.action.GoalManagerComponent.class, "-goal llmExample(self) -beliefinitfile demos.pl agents/agents.pl -asl domains/llm/llmExample.asl");
   }
   
   // start the configuration
