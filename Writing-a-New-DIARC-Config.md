@@ -19,6 +19,7 @@ Let's start with declaring a new class that extends `DiarcConfiguration` abstrac
 
 ```java
 package edu.tufts.hrilab.config.example;
+
 import edu.tufts.hrilab.diarc.DiarcConfiguration;  
   
 public class ExampleConfig extends DiarcConfiguration {  
@@ -39,14 +40,10 @@ Your final class should look like:
 
 ```java
 package edu.tufts.hrilab.config.example;  
-  
+ 
 import edu.tufts.hrilab.diarc.DiarcConfiguration;  
-import org.slf4j.Logger;  
-import org.slf4j.LoggerFactory;  
   
 public class ExampleConfig extends DiarcConfiguration {  
-    
-  protected static Logger log = LoggerFactory.getLogger(ExampleConfig.class);  
     
   @Override  
   public void runConfiguration() {  
@@ -68,17 +65,17 @@ You should see the following output:
 
 ## Adding DIARC Components
 
-From here, we can add whatever [DIARC components](./Writing-a-New-DIARC-Component) we want such as robots, language, vision, etc. In order to do this, we simply need to call `createInstance` on any DIARC component in the codebase. Let's start with the `GoalManager`.
+From here, we can add whatever [DIARC components](./Writing-a-New-DIARC-Component) we want such as robots, language, vision, etc. In order to do this, we simply need to call `createInstance` on any DIARC component in the codebase. Let's start with the `GoalManagerComponent`.
 
 In `runConfiguration` let's add:
 
 ```java
-createInstance(GoalManagerImpl.class, "-editor -beliefinitfile agents/agents.pl");
+createInstance(GoalManagerComponent.class, "-editor -beliefinitfile agents/agents.pl");
 ```
 
-Remember to import with `import edu.tufts.hrilab.action.GoalManagerImpl;`. 
+Remember to import with `import edu.tufts.hrilab.action.GoalManagerComponent;`. 
 
-Running this should bring up the Goal Manager gui, from which you can see what actions the robot has available by default. Let's add an arm via `MockMoveItComponent`. 
+Now, let's add an arm component via `MockMoveItComponent`. 
 
 ```java
 createInstance(MockMoveItComponent.class);
@@ -86,33 +83,25 @@ createInstance(MockMoveItComponent.class);
 
 Remember to import with import `edu.tufts.hrilab.moveit.MockMoveItComponent`. 
 
-You should now be able to see various actions added by the MoveIt component, such as opening the gripper and moving the arm.
+This will add various arm related actions added by the MoveIt component, such as opening the gripper and moving the arm.
 
 Your final class should look like:
 
 ```java
 package edu.tufts.hrilab.config.example;  
   
-import edu.tufts.hrilab.action.GoalManagerImpl;
+import edu.tufts.hrilab.action.GoalManagerComponent;
 import edu.tufts.hrilab.diarc.DiarcConfiguration;  
 import edu.tufts.hrilab.moveit.MockMoveItComponent;
-import org.slf4j.Logger;  
-import org.slf4j.LoggerFactory;  
   
 public class ExampleConfig extends DiarcConfiguration {  
-    
-  protected static Logger log = LoggerFactory.getLogger(ExampleConfig.class);  
     
   @Override  
   public void runConfiguration() {  
     createInstance(MockMoveItComponent.class, "");  
-    createInstance(GoalManagerImpl.class, "-editor -beliefinitfile agents/agents.pl");
+    createInstance(GoalManagerComponent.class, "-editor -beliefinitfile agents/agents.pl");
   }  
-  
-  public static void main(String[] args) {  
-    DiarcConfiguration config = new ExampleConfig();  
-    config.runConfiguration();  
-  }  
+
 }
 ```
 
@@ -137,7 +126,7 @@ import edu.tufts.hrilab.fol.Symbol;
 Let's add this to the Goal Manager. In `ExampleConfig.java`, update it to match the following:
 
 ```java
-createInstance(GoalManagerImpl.class, "-editor -beliefinitfile agents/agents.pl -dbfile example/exampleScript.asl ");
+createInstance(GoalManagerComponent.class, "-editor -beliefinitfile agents/agents.pl -dbfile example/exampleScript.asl ");
 ```
 
 Now, when you `launch`, you should see your action in the GUI. You can call this action from the GUI by typing `myAction(self,hello)` in the "Submit Action" field. You should see "self:agent received pose1" being logged.
@@ -162,7 +151,7 @@ createInstance(SimSpeechRecognitionComponent.class, "-speaker marlow");
 We also need to add some actions and beliefs relevant to these components by updating the Goal Manager args:
 
 ```java
-createInstance(GoalManagerImpl.class,  
+createInstance(GoalManagerComponent.class,  
         "-beliefinitfile agents/agents.pl demos.pl " +  
         "-dbfile example/exampleScript.asl " +  
         "core.asl " +  
@@ -200,7 +189,7 @@ Your final class should look like:
 ```java
 package edu.tufts.hrilab.config.example;  
   
-import edu.tufts.hrilab.action.GoalManagerImpl;  
+import edu.tufts.hrilab.action.GoalManagerComponent;  
 import edu.tufts.hrilab.diarc.DiarcConfiguration;  
 import edu.tufts.hrilab.moveit.MockMoveItComponent;  
 import edu.tufts.hrilab.simspeech.SimSpeechProductionComponent;  
@@ -210,13 +199,9 @@ import edu.tufts.hrilab.slug.listen.ListenerComponent;
 import edu.tufts.hrilab.slug.nlg.SimpleNLGComponent;  
 import edu.tufts.hrilab.slug.parsing.tldl.TLDLParserComponent;  
 import edu.tufts.hrilab.slug.pragmatics.PragmaticsComponent;  
-import edu.tufts.hrilab.slug.refResolution.ReferenceResolutionComponent;  
-import org.slf4j.Logger;  
-import org.slf4j.LoggerFactory;  
+import edu.tufts.hrilab.slug.refResolution.ReferenceResolutionComponent;
   
 public class ExampleConfig extends DiarcConfiguration {  
-  
-  protected static Logger log = LoggerFactory.getLogger(ExampleConfig.class);  
   
   @Override  
   public void runConfiguration() {  
@@ -231,7 +216,7 @@ public class ExampleConfig extends DiarcConfiguration {
 	createInstance(SimSpeechProductionComponent.class);  
 	createInstance(SimSpeechRecognitionComponent.class, "-speaker marlow");
   
-    createInstance(GoalManagerImpl.class,  
+    createInstance(GoalManagerComponent.class,  
             "-beliefinitfile agents/agents.pl demos.pl " +  
             "-dbfile example/exampleScript.asl " +  
             "core.asl " +  
@@ -242,10 +227,6 @@ public class ExampleConfig extends DiarcConfiguration {
     );  
   }  
   
-  public static void main(String[] args) {  
-    DiarcConfiguration config = new ExampleConfig();  
-    config.runConfiguration();  
-  }  
 }
 ```
 
