@@ -29,19 +29,6 @@ public class ExampleConfig extends DiarcConfiguration {
 }
 ```
 
- We'll also add a `main` to instantiate and call this configuration, and a `Logger` to log print to the terminal. Remember to import with `import org.slf4j.Logger` and `import org.slf4j.LoggerFactory`.
-  
-```java
-// Get the logger for this configuration
-protected static Logger log = LoggerFactory.getLogger(ExampleConfig.class);  
-    
-// start the configuration  
-public static void main(String[] args) {  
-  DiarcConfiguration config = new ExampleConfig();  
-  config.runConfiguration();  
-}  
-```
-
 Now let's add a bit to `runConfiguration`, just to check everything is working.
 
 ```java
