@@ -102,7 +102,3 @@ Flags:
 - beliefinitfile: A path to prolog file(s), which contains semantic information useful to the system on startup, such as what agents exist in the world and rules about the relationships between these agents (e.g., supervisor, administrator, etc). See the [BeliefComponent](./Belief-Component)
 - asl: A path to ASL (action script language) file(s), which describes actions that the robots can take. These actions often have additional semantic information related to them, such as preconditions and effects. See the [ASL page](./Action-Script-Language-(ASL))
 - goal: A task to start with the system. In this case, we tell the system to start listening for user commands.
-
-## Main
-
-Main is the entry point when we call `./gradlew launch -Pmain=[config]`. It first instantiates an instance of the config class, and then calls runConfiguration(), creating all the components that we just outlined. The config should now be running.
