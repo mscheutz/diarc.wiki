@@ -22,12 +22,7 @@ public class LLMExampleConfig extends DiarcConfiguration {
     createInstance(edu.tufts.hrilab.llm.LLMComponent.class, "-endpoint <endpoint-url>");
     createInstance(edu.tufts.hrilab.action.GoalManagerComponent.class, "-goal llmExample(self) -beliefinitfile demos.pl agents/agents.pl -asl domains/llm/llmExample.asl");
   }
-  
-  // start the configuration
-  public static void main(String[] args) {
-    LLMExampleConfig config = new LLMExampleConfig();
-    config.runConfiguration();
-  }
+
 }
 ```
 
