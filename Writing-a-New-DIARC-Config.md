@@ -52,11 +52,7 @@ public class ExampleConfig extends DiarcConfiguration {
   public void runConfiguration() {  
     log.info("Hello world!");  
   }  
-  
-  public static void main(String[] args) {  
-    DiarcConfiguration config = new ExampleConfig();  
-    config.runConfiguration();  
-  }  
+   
 }
 ```
 
