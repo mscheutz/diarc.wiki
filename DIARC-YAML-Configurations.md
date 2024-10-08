@@ -37,7 +37,7 @@ content:
   type1: |
     data line 0
     data line 1
-    ddata line 2
+    data line 2
   type2:
     single line data
 ```
