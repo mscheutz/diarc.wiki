@@ -104,10 +104,6 @@ public class HelloWorldConfig extends DiarcConfiguration {
     createInstance(CallHelloComponent.class, "-name EVAN");
   }
 
-  public static void main(String[] args) {
-    HelloWorldConfig config = new HelloWorldConfig();
-    config.runConfiguration();
-  }
 }
 
 ```
