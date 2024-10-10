@@ -18,6 +18,7 @@ DIARC User Guides
 - [Writing a New DIARC Component](./Writing-a-New-DIARC-Component): how to contribute your own content to the codebase.
 - [Writing a New DIARC Config](./Writing-a-New-DIARC-Config): how to use DIARC components together.
 - [Writing a YAML DIARC Config](./DIARC-YAML-Configurations) _**NEW**_
+- [DIARC Web Interface](./DIARC-Web-Interface) _**NEW**_
 - [TRADE Overview](TRADE-Overview): A conceptual overview of TRADE and how to go beyond the quick-start.
 - [Logging in DIARC](./Logging-(SLF4J-and-logback)): how to configure logging levels.
 
