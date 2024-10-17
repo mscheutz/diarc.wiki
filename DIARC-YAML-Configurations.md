@@ -45,6 +45,8 @@ content:
 ## component (required)
 The fully qualified Java classpath to a DIARC Component. This specifies which DIARC Component to instantiate.
 
+`---` This line is required between component blocks.
+
 ## args (optional)
 The arguments to pass to the DIARC Component. These are key/value pairs:
 * `key`: name of the command line arg
