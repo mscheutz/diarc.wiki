@@ -15,6 +15,7 @@ DIARC Simulation Environments
 
 DIARC User Guides
 -----------------
+- [Debugging DIARC](./Debugging-DIARC)
 - [Writing a New DIARC Component](./Writing-a-New-DIARC-Component): how to contribute your own content to the codebase.
 - [Writing a New DIARC Config](./Writing-a-New-DIARC-Config): how to use DIARC components together.
 - [Writing a YAML DIARC Config](./DIARC-YAML-Configurations) _**NEW**_
