@@ -44,3 +44,14 @@ String !message = "Create a javascript function that takes a string and returns 
 ```
 
 and re-running the configuration with the gradle launch command you should see a new output.
+
+# Setting API Keys
+See the [Environment Variables](./Environment-Variables) page for details on setting environment variables.
+
+Below are the supported environment variables for LLM Keys. The specific env variable depends on the LLM service you are using, and requires configuring the LLMComponent to use the correct LLM service.
+
+#### OpenAI
+OPENAI_API_KEY=your-key-here
+
+#### Huggingface
+HF_API_KEY=your-key-here
