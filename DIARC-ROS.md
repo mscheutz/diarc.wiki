@@ -53,6 +53,9 @@ See the list below for a list of supported packages.
 8. pr2
 9. spot
 10. tower
+11. vision
+
+    * Requires installation of https://github.com/hrilabtufts/diarc_vision_ros
 
 ### Adding new source sets
 
