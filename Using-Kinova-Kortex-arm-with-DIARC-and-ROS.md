@@ -22,7 +22,7 @@ createInstance(MoveItComponent.class, "-config kortex.json");
 
 2. GoalManager that is configured with a simple action script (ASL) for executing an simple action on the kinova arm. Note also that this component is configured to execute this action on startup with the `-goal startKinova(self)` argument 
 ```
-    createInstance(edu.tufts.hrilab.action.GoalManagerImpl.class,
+    createInstance(edu.tufts.hrilab.action.GoalManagerComponent.class,
                     "-goal startKinova(self)" +
                     "-beliefinitfile agents/agents.pl " +
                     "-asl kinova/kinova_examples.asl ");
