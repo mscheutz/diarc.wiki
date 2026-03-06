@@ -3,7 +3,7 @@ This is a rough sketch for adding a new ImageProcessor to the VisionComponent. T
 Adding an ImageProcessor
 ------------------------
 
-To add a new image processing capability to the ADE-Vision framework, you will need to follow these steps:
+To add a new image processing capability to the DIARC Vision framework, you will need to follow these steps:
 
 -   Create a new ImageProcessor class in <ADE-Vision>/native/imgproc
     -   Follow the naming convention by appending “Processor” to the class and file names (eg, FancyFeatureProcessor.hpp/.cpp).
