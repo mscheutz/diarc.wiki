@@ -8,6 +8,7 @@ DIARC Demo Configurations
 - [Kinova Kortex Arm with DIARC and ROS](./Using-Kinova-Kortex-arm-with-DIARC-and-ROS)
 - [Yumi Food Ordering Demo](./yumi-food-ordering-demo)
 - [Multi Robot Caddy Demo](./multi-robot-caddy-demo)
+- [Ava Robot](./Ava-Robot)
 
 DIARC Simulation Environments
 -----------------
